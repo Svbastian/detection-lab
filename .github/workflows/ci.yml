@@ -1,16 +1,24 @@
 name: Check detections
 
-on: push                          # WHEN: which event should start it?
+on: push
 
 permissions:
-  contents: read                 # it may only read your repo
+  contents: read
 
 jobs:
   validate:
-    runs-on: ubuntu-latest                 # WHERE: which computer?
+    runs-on: ubuntu-latest
     steps:
       - name: Get my files
         uses: actions/checkout@v7
 
-      - name: Show my rules
-        run: ls -R detections                # WHAT: a Linux command that lists your files
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Install tools
+        run: pip install -r requirements.txt
+
+      - name: Check rules
+        run: sigma check --fail-on-issues detections
