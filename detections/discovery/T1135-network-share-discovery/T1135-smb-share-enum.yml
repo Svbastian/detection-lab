@@ -15,7 +15,7 @@ logsource:
     service: security
 
 detection:
-    selection:
+    selectionrr:
         EventID: 5145
         ShareName|endswith: '\IPC$'
         RelativeTargetName: srvsvc
