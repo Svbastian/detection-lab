@@ -1,0 +1,28 @@
+title: Possible SMB Share Enumeration via srvsvc
+id: 0193f793-d4ec-44b2-9f4d-8dfe835e3968
+status: experimental
+description: Detects possible SMB share enumeration. Attackers list shares to gather information and find targets for lateral movement.
+references:
+    - https://attack.mitre.org/techniques/T1135/
+author: Svbastian
+date: 2026-12-26
+tags:
+    - attack.discovery
+    - attack.t1135
+
+logsource:
+    product: windows
+    service: security
+
+detection:
+    selection:
+        EventID: 5145
+        ShareName|endswith: '\IPC$'
+        RelativeTargetName: srvsvc
+    condition: selection
+
+falsepositives:
+  - Administrators listing shares, e.g. with net view
+  - Users opening a server in File Explorer
+  - Inventory, backup or vulnerability scanning tools
+level: low
