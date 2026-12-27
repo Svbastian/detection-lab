@@ -25,6 +25,11 @@ matches both, whatever tool is used.
 | `net view` by a normal user | Yes (false positive) |
 | Opening a file on a share | No |
 
+The two `smbclient` and `net view` events and one opened file are stored in [`tests/`](tests/). The pipeline checks the rule against them on every change.
+
+## Evidence
+![Alert in Kibana](evidence/alert-kibana.png)
+
 ## False positives
 - System administrators doing checks or maintenance, e.g. with `net view`
 - Users browsing a server in File Explorer (opening a file directly does not match)
