@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 554" width="920" height="554" role="img" aria-labelledby="t d" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id="t">From attack to alert</title><desc id="d">Research: attack, observe, write a Sigma rule, open a pull request. Pipeline: check, convert to ES|QL, test against recorded events, release. Live: Elastic fetches new rules, imports them, runs them and raises an alert.</desc>
+<style>.flow{stroke-dasharray:5 6;animation:f 1.4s linear infinite}@keyframes f{to{stroke-dashoffset:-22}}@media(prefers-reduced-motion:reduce){.flow{animation:none}}</style>
+<rect x=".5" y=".5" width="919" height="553" rx="14" fill="#ffffff" stroke="#d1d9e0"/>
+<circle cx="38" cy="34" r="10" fill="#cf222e"/><text x="38" y="38.6" font-size="12.500" font-weight="700" text-anchor="middle" fill="#ffffff">1</text>
+<text x="57" y="38.8" font-size="13" font-weight="700" letter-spacing="1.200" fill="#cf222e">RESEARCH<tspan dx="8" font-weight="400" letter-spacing="0" fill="#59636e">in the isolated lab</tspan></text>
+<rect x="28.0" y="56" width="192.0" height="100" rx="10" fill="#f6f8fa" stroke="#d1d9e0" stroke-width="1"/>
+<rect x="42.0" y="70" width="34" height="34" rx="9" fill="#cf222e" fill-opacity=".10"/>
+<g transform="translate(49.0 77) scale(.835)" fill="none" stroke="#cf222e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 9l3 3-3 3M12.5 15.5H17"/></g>
+<text x="86.0" y="93" font-size="16.500" font-weight="600" fill="#1f2328">Attack</text>
+<text x="42.0" y="125" font-size="13" fill="#59636e">Kali against</text>
+<text x="42.0" y="142" font-size="13" fill="#59636e">Windows 11</text>
+<path d="M225.0 106.0H246.0M241.0 101.5L246.0 106.0l-5 4.500" fill="none" stroke="#818b98" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="252.0" y="56" width="192.0" height="100" rx="10" fill="#f6f8fa" stroke="#d1d9e0" stroke-width="1"/>
+<rect x="266.0" y="70" width="34" height="34" rx="9" fill="#cf222e" fill-opacity=".10"/>
+<g transform="translate(273.0 77) scale(.835)" fill="none" stroke="#cf222e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></g>
+<text x="310.0" y="93" font-size="16.500" font-weight="600" fill="#1f2328">Observe</text>
+<text x="266.0" y="125" font-size="13" fill="#59636e">Find the traces</text>
+<text x="266.0" y="142" font-size="13" fill="#59636e">in the logs</text>
+<path d="M449.0 106.0H470.0M465.0 101.5L470.0 106.0l-5 4.500" fill="none" stroke="#818b98" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="476.0" y="56" width="192.0" height="100" rx="10" fill="#f6f8fa" stroke="#d1d9e0" stroke-width="1"/>
+<rect x="490.0" y="70" width="34" height="34" rx="9" fill="#cf222e" fill-opacity=".10"/>
+<g transform="translate(497.0 77) scale(.835)" fill="none" stroke="#cf222e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"/></g>
+<text x="534.0" y="93" font-size="16.500" font-weight="600" fill="#1f2328">Write</text>
+<text x="490.0" y="125" font-size="13" fill="#59636e">Describe them in</text>
+<text x="490.0" y="142" font-size="13" fill="#59636e">a Sigma rule</text>
+<path d="M673.0 106.0H694.0M689.0 101.5L694.0 106.0l-5 4.500" fill="none" stroke="#818b98" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="700.0" y="56" width="192.0" height="100" rx="10" fill="#f6f8fa" stroke="#d1d9e0" stroke-width="1"/>
+<rect x="714.0" y="70" width="34" height="34" rx="9" fill="#cf222e" fill-opacity=".10"/>
+<g transform="translate(721.0 77) scale(.835)" fill="none" stroke="#cf222e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5.5" r="2.5"/><circle cx="6" cy="18.5" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M6 8v8M18 16v-5a4 4 0 0 0-4-4h-3M13.5 4.5L11 7l2.5 2.5"/></g>
+<text x="758.0" y="93" font-size="16.500" font-weight="600" fill="#1f2328">Propose</text>
+<text x="714.0" y="125" font-size="13" fill="#59636e">Open a</text>
+<text x="714.0" y="142" font-size="13" fill="#59636e">pull request</text>
+<path class="flow" d="M796.0 160V170Q796.0 178 788.0 178H23Q15 178 15 186V284.0Q15 292.0 22 292.0" fill="none" stroke="#0969da" stroke-width="1.800" stroke-linecap="round"/>
+<path d="M19 288.0l5 4-5 4" fill="none" stroke="#0969da" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="38" cy="220" r="10" fill="#0969da"/><text x="38" y="224.6" font-size="12.500" font-weight="700" text-anchor="middle" fill="#ffffff">2</text>
+<text x="57" y="224.8" font-size="13" font-weight="700" letter-spacing="1.200" fill="#0969da">PIPELINE<tspan dx="8" font-weight="400" letter-spacing="0" fill="#59636e">GitHub Actions</tspan></text>
+<rect x="28.0" y="242" width="192.0" height="100" rx="10" fill="#f6f8fa" stroke="#d1d9e0" stroke-width="1"/>
+<rect x="42.0" y="256" width="34" height="34" rx="9" fill="#0969da" fill-opacity=".10"/>
+<g transform="translate(49.0 263) scale(.835)" fill="none" stroke="#0969da" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.7 2.7L16 9.5"/></g>
+<text x="86.0" y="279" font-size="16.500" font-weight="600" fill="#1f2328">Check</text>
+<text x="42.0" y="311" font-size="13" fill="#59636e">Is the rule</text>
+<text x="42.0" y="328" font-size="13" fill="#59636e">written correctly?</text>
+<path d="M225.0 292.0H246.0M241.0 287.5L246.0 292.0l-5 4.500" fill="none" stroke="#818b98" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="252.0" y="242" width="192.0" height="100" rx="10" fill="#f6f8fa" stroke="#d1d9e0" stroke-width="1"/>
+<rect x="266.0" y="256" width="34" height="34" rx="9" fill="#0969da" fill-opacity=".10"/>
+<g transform="translate(273.0 263) scale(.835)" fill="none" stroke="#0969da" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15M15.5 4.5L19 8l-3.500 3.500M20 16H5M8.500 12.500L5 16l3.500 3.500"/></g>
+<text x="310.0" y="279" font-size="16.500" font-weight="600" fill="#1f2328">Convert</text>
+<text x="266.0" y="311" font-size="13" fill="#59636e">From Sigma</text>
+<text x="266.0" y="328" font-size="13" fill="#59636e">to ES|QL</text>
+<path d="M449.0 292.0H470.0M465.0 287.5L470.0 292.0l-5 4.500" fill="none" stroke="#818b98" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="476.0" y="242" width="192.0" height="100" rx="10" fill="#f6f8fa" stroke="#d1d9e0" stroke-width="1"/>
+<rect x="490.0" y="256" width="34" height="34" rx="9" fill="#0969da" fill-opacity=".10"/>
+<g transform="translate(497.0 263) scale(.835)" fill="none" stroke="#0969da" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.500 3v6.500L4.700 18a2 2 0 0 0 1.700 3h11.200a2 2 0 0 0 1.700-3L14.500 9.500V3M8 3h8M7.500 15h9"/></g>
+<text x="534.0" y="279" font-size="16.500" font-weight="600" fill="#1f2328">Test</text>
+<text x="490.0" y="311" font-size="13" fill="#59636e">Against real,</text>
+<text x="490.0" y="328" font-size="13" fill="#59636e">recorded events</text>
+<path d="M673.0 292.0H694.0M689.0 287.5L694.0 292.0l-5 4.500" fill="none" stroke="#818b98" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="700.0" y="242" width="192.0" height="100" rx="10" fill="#f6f8fa" stroke="#d1d9e0" stroke-width="1"/>
+<rect x="714.0" y="256" width="34" height="34" rx="9" fill="#0969da" fill-opacity=".10"/>
+<g transform="translate(721.0 263) scale(.835)" fill="none" stroke="#0969da" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/></g>
+<text x="758.0" y="279" font-size="16.500" font-weight="600" fill="#1f2328">Release</text>
+<text x="714.0" y="311" font-size="13" fill="#59636e">Only after merge</text>
+<text x="714.0" y="328" font-size="13" fill="#59636e">to main</text>
+<path class="flow" d="M796.0 346V356Q796.0 364 788.0 364H23Q15 364 15 372V470.0Q15 478.0 22 478.0" fill="none" stroke="#1a7f37" stroke-width="1.800" stroke-linecap="round"/>
+<path d="M19 474.0l5 4-5 4" fill="none" stroke="#1a7f37" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="38" cy="406" r="10" fill="#1a7f37"/><text x="38" y="410.6" font-size="12.500" font-weight="700" text-anchor="middle" fill="#ffffff">3</text>
+<text x="57" y="410.8" font-size="13" font-weight="700" letter-spacing="1.200" fill="#1a7f37">LIVE<tspan dx="8" font-weight="400" letter-spacing="0" fill="#59636e">Elastic in the lab</tspan></text>
+<rect x="28.0" y="428" width="192.0" height="100" rx="10" fill="#f6f8fa" stroke="#d1d9e0" stroke-width="1"/>
+<rect x="42.0" y="442" width="34" height="34" rx="9" fill="#1a7f37" fill-opacity=".10"/>
+<g transform="translate(49.0 449) scale(.835)" fill="none" stroke="#1a7f37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.500 10.500L12 15l4.500-4.500M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></g>
+<text x="86.0" y="465" font-size="16.500" font-weight="600" fill="#1f2328">Fetch</text>
+<text x="42.0" y="497" font-size="13" fill="#59636e">Looks for new rules</text>
+<text x="42.0" y="514" font-size="13" fill="#59636e">every 10 minutes</text>
+<path d="M225.0 478.0H246.0M241.0 473.5L246.0 478.0l-5 4.500" fill="none" stroke="#818b98" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="252.0" y="428" width="192.0" height="100" rx="10" fill="#f6f8fa" stroke="#d1d9e0" stroke-width="1"/>
+<rect x="266.0" y="442" width="34" height="34" rx="9" fill="#1a7f37" fill-opacity=".10"/>
+<g transform="translate(273.0 449) scale(.835)" fill="none" stroke="#1a7f37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.500" rx="7.500" ry="2.800"/><path d="M4.500 5.500v13c0 1.500 3.400 2.800 7.500 2.800s7.500-1.300 7.500-2.800v-13M4.500 12c0 1.500 3.400 2.800 7.500 2.800s7.500-1.300 7.500-2.800"/></g>
+<text x="310.0" y="465" font-size="16.500" font-weight="600" fill="#1f2328">Import</text>
+<text x="266.0" y="497" font-size="13" fill="#59636e">Into Kibana,</text>
+<text x="266.0" y="514" font-size="13" fill="#59636e">automatically</text>
+<path d="M449.0 478.0H470.0M465.0 473.5L470.0 478.0l-5 4.500" fill="none" stroke="#818b98" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="476.0" y="428" width="192.0" height="100" rx="10" fill="#f6f8fa" stroke="#d1d9e0" stroke-width="1"/>
+<rect x="490.0" y="442" width="34" height="34" rx="9" fill="#1a7f37" fill-opacity=".10"/>
+<g transform="translate(497.0 449) scale(.835)" fill="none" stroke="#1a7f37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/></g>
+<text x="534.0" y="465" font-size="16.500" font-weight="600" fill="#1f2328">Watch</text>
+<text x="490.0" y="497" font-size="13" fill="#59636e">The rule runs</text>
+<text x="490.0" y="514" font-size="13" fill="#59636e">every 5 minutes</text>
+<path d="M673.0 478.0H694.0M689.0 473.5L694.0 478.0l-5 4.500" fill="none" stroke="#818b98" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="700.0" y="428" width="192.0" height="100" rx="10" fill="#f6f8fa" stroke="#1a7f37" stroke-width="1.6"/>
+<rect x="714.0" y="442" width="34" height="34" rx="9" fill="#1a7f37" fill-opacity=".10"/>
+<g transform="translate(721.0 449) scale(.835)" fill="none" stroke="#1a7f37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.500a6 6 0 0 1 12 0c0 6 2.500 7.500 2.500 7.500h-17S6 15.500 6 9.500M10 20.500a2.200 2.200 0 0 0 4 0"/></g>
+<text x="758.0" y="465" font-size="16.500" font-weight="600" fill="#1f2328">Alert</text>
+<text x="714.0" y="497" font-size="13" fill="#59636e">The attack</text>
+<text x="714.0" y="514" font-size="13" fill="#59636e">is detected</text>
+</svg>
