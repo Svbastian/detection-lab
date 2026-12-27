@@ -1,0 +1,15 @@
+[Unit]
+Description=Import tested detection rules from GitHub into Kibana
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=rule-deployer
+ExecStart=/usr/local/bin/deploy-rules.sh
+StateDirectory=rule-deployer
+StateDirectoryMode=0700
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
