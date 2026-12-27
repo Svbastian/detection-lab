@@ -46,3 +46,26 @@ jobs:
         with:
           name: elastic-rules
           path: build/
+  
+  release:
+    needs: validate
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Get the tested rules
+        uses: actions/download-artifact@v8
+        with:
+          name: elastic-rules
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          gh release create "rules-${{ github.run_number }}" rules.ndjson
+          --repo "$GITHUB_REPOSITORY"
+          --target "$GITHUB_SHA"
+          --title "Rules ${{ github.run_number }}"
+          --notes "Tested and converted by the pipeline."
+          --latest
