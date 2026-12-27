@@ -17,8 +17,8 @@ logsource:
 detection:
     selection:
         EventID: 5145
-        ShareName|endswith: srvsvc
-        RelativeTargetName: '\IPC$'
+        ShareName|endswith: '\IPC$'
+        RelativeTargetName: srvsvc
     condition: selection
 
 falsepositives:
