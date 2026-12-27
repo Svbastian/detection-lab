@@ -1,0 +1,8 @@
+# Without this, the converted ES|QL queries search every index ("from *").
+name: Search only the logs-* indices
+priority: 90
+transformations:
+  - id: set_index
+    type: set_state
+    key: index
+    val: logs-*

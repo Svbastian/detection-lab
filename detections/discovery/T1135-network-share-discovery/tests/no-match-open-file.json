@@ -1,0 +1,25 @@
+{
+  "@timestamp": "2026-12-26T11:49:20.479Z",
+  "event": {
+    "code": "5145",
+    "action": "network-share-object-access-checked",
+    "outcome": "success"
+  },
+  "host": {
+    "name": "win-client01"
+  },
+  "source": {
+    "ip": "192.0.2.50"
+  },
+  "winlog": {
+    "channel": "Security",
+    "event_data": {
+      "ShareName": "\\\\*\\TeamDocs",
+      "RelativeTargetName": "readme.txt",
+      "AccessMask": [
+        "0x120089"
+      ],
+      "SubjectUserName": "alice"
+    }
+  }
+}
