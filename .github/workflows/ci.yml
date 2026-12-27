@@ -33,7 +33,7 @@ jobs:
         run: sigma check --fail-on-issues detections
 
       - name: Convert rules
-        run:
+        run: |
           mkdir build
           sigma convert -t esql -p ecs_windows -p pipelines/elastic-index.yml -o build/queries.txt detections
           sigma convert -t esql -p ecs_windows -p pipelines/elastic-index.yml -f siem_rule_ndjson -o build/rules.ndjson detections
