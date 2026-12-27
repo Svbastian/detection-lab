@@ -29,6 +29,13 @@ jobs:
       - name: Install tools
         run: pip install -r requirements.txt
 
+      # sigma downloads the MITRE ATT&CK list. Keep it, so a busy server cannot fail the run.
+      - name: Remember the MITRE list
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/pysigma
+          key: mitre-${{ hashFiles('requirements.txt') }}
+
       - name: Check rules
         run: sigma check --fail-on-issues detections
 
