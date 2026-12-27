@@ -22,3 +22,15 @@ jobs:
 
       - name: Check rules
         run: sigma check --fail-on-issues detections
+
+      - name: Convert rules
+        run: |
+          mkdir build
+          sigma convert -t lucene -p ecs_windows -o build/queries.txt detections
+          sigma convert -t lucene -p ecs_windows -f siem_rule_ndjson -o build/rules.ndjson detections
+
+      - name: Save converted rules
+        uses: actions/upload-artifact@v7
+        with:
+          name: elastic-rules
+          path: build/
