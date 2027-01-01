@@ -26,7 +26,7 @@ Every rule in this repository started with a real attack in an isolated home lab
 | Technique | Tactic | Data source | Level | Status |
 |---|---|---|---|---|
 | [T1135 Network Share Discovery](detections/discovery/T1135-network-share-discovery/) | Discovery | Windows Security, event 5145 | Low | ✅ Live in the lab |
-| [T1087.001 Local Account Discovery](detections/discovery/T1087.001-local-account-discovery/) | Discovery | Windows Security, event 5145 | Low (single access), Medium (RID cycling) | 🧪 Tested in the pipeline |
+| [T1087.001 Local Account Discovery](detections/discovery/T1087.001-local-account-discovery/) | Discovery | Windows Security, event 5145 | Low (single access), Medium (RID cycling) | ✅ Live in the lab, low rule still too noisy |
 
 Each folder explains the attack, the detection logic, known false positives and what the rule **cannot** see.
 

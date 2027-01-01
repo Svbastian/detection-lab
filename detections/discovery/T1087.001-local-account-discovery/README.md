@@ -1,7 +1,5 @@
 # T1087.001 Local Account Discovery: account enumeration over SMB
 
-*Tested in the pipeline, not live yet.*
-
 ## Why it matters
 Before attackers guess passwords, they need valid user names. Windows offers two ways to ask for them over SMB. An attacker with one stolen account can use them to look for more.
 
@@ -57,6 +55,26 @@ Two rules work together:
 The events are stored in [`tests/`](tests/), and the pipeline checks the rules against them on every change.
 
 **Why do the guesses look almost the same?** They are real recorded events, and only the time differs. Windows does not log which number was guessed. The repetition is the attack: one event is harmless, 20 in a short time are not. The pair of 19 and 20 checks the exact threshold.
+
+## Evidence
+One attack with 100 guesses, seen in Kibana:
+
+![Kibana alert summary: 100 low alerts from the account enumeration rule, 1 medium alert from the RID cycling rule](evidence/alerts-kibana.png)
+
+## What I learned: a weak rule can flood the alert queue
+Both rules worked, but the result was **101 alerts for one attack**:
+
+| Rule | Alerts | Useful for an analyst? |
+|---|---|---|
+| Account enumeration (low) | 100 | No, the same message 100 times |
+| RID cycling (medium) | 1 | Yes, it describes the whole attack |
+
+- **The one useful alert was buried.** It was on the last page of the list, behind 100 low ones. In a real SOC, it could easily be missed.
+- **A low level does not make a rule quiet.** It only changes the label. Every match still creates an alert.
+- **100 was also the limit.** The rule creates at most 100 alerts per run, so a longer attack would not even show its real size.
+- **A passing test does not show this.** The pipeline checks whether a rule finds the attack, not how many alerts it creates.
+
+**Next step:** the weak rule should collect signals in the background, and only the counting rule should alert. This is not solved yet.
 
 ## False positives
 - Users browsing a shared folder (`lsarpc`). In a small test this happened 9 times, `samr` never.
