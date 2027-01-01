@@ -1,0 +1,27 @@
+title: Possible RID Cycling over SMB
+id: 7d0f3c0a-0d0e-4a55-9a1e-5f0c1e6b7a21
+status: experimental
+description: Detects many samr or lsarpc connections from one source in a short time. Attackers guess account numbers (RIDs) in a loop to find valid user names.
+references:
+    - https://attack.mitre.org/techniques/T1087/001/
+author: Svbastian
+date: 2027-01-01
+tags:
+    - attack.discovery
+    - attack.t1087.001
+
+correlation:
+    type: event_count
+    generate: true                  # keep the single rule as its own signal
+    rules:
+        - smb_account_enum_pipe     # the "name" of the single rule
+    group-by:
+        - IpAddress
+    timespan: 5m
+    condition:
+        gte: 20                     # small test: normal use reached 7, 100 guesses made 100
+
+falsepositives:
+  - Inventory, security or vulnerability scanning tools
+  - Servers that look up many accounts on another computer
+level: medium

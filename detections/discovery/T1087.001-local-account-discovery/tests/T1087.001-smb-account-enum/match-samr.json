@@ -1,0 +1,25 @@
+{
+  "@timestamp": "2026-12-27T12:54:08.271Z",
+  "event": {
+    "code": "5145",
+    "action": "network-share-object-access-checked",
+    "outcome": "success"
+  },
+  "host": {
+    "name": "win-client01"
+  },
+  "source": {
+    "ip": "192.0.2.50"
+  },
+  "winlog": {
+    "channel": "Security",
+    "event_data": {
+      "ShareName": "\\\\*\\IPC$",
+      "RelativeTargetName": "samr",
+      "AccessMask": [
+        "0x2019f"
+      ],
+      "SubjectUserName": "alice"
+    }
+  }
+}

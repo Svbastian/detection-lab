@@ -1,0 +1,32 @@
+title: Possible Account Enumeration over SMB via samr or lsarpc
+id: ef0b43c0-6681-4fdc-ae33-ba915803dccf
+name: smb_account_enum_pipe
+status: experimental
+description: Detects possible account enumeration over SMB. Attackers list accounts or guess account numbers (RIDs) to find user names, often to prepare password guessing.
+references:
+    - https://attack.mitre.org/techniques/T1087/001/
+author: Svbastian
+date: 2026-12-27
+tags:
+    - attack.discovery
+    - attack.t1087.001
+
+logsource:
+    product: windows
+    service: security
+    definition: 'Requirements: Audit policy "Object Access > Audit Detailed File Share" must be enabled for Success'
+
+detection:
+    selection:
+        EventID: 5145
+        ShareName|endswith: '\IPC$'
+        RelativeTargetName:
+            - samr
+            - lsarpc
+    condition: selection
+
+falsepositives:
+  - Users browsing a shared folder (lsarpc)
+  - Administrators or servers looking up accounts on another computer
+  - Inventory, security or vulnerability scanning tools
+level: low
