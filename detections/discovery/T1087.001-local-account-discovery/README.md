@@ -1,14 +1,79 @@
-# T1087.001 Local Account Discovery: account listing over SMB
+# T1087.001 Local Account Discovery: account enumeration over SMB
 
-*Work in progress. The rule is not live yet.*
+*Tested in the pipeline, not live yet.*
+
+## Why it matters
+Before attackers guess passwords, they need valid user names. Windows offers two ways to ask for them over SMB. An attacker with one stolen account can use them to look for more.
+
+## Attack
+    # Ask for the list of accounts
+    rpcclient -U <user> <target> -c 'enumdomusers'
+
+    # Turn an account number (RID) into a name
+    rpcclient -U <user> <target> -c 'lookupsids <computer SID>-1000'
+
+    # RID cycling: try many numbers, one connection each
+    for i in $(seq 1000 1099); do rpcclient -U '<user>%<password>' <target> -c "queryuser $i"; done
+
+| Pipe | What it is for | Result with a normal user on Windows 11 |
+|---|---|---|
+| `samr` | Lists accounts and their details | Refused |
+| `lsarpc` | Translates account numbers into names | Worked, names returned |
 
 ## Telemetry
 Windows Security event **5145**, from the audit setting `Detailed File Share`. It must record **successful** access. It is off by default and creates many events on busy servers. The [T1135 write-up](../T1135-network-share-discovery/README.md#is-the-logging-worth-it) explains the advantages, disadvantages and where I would switch it on.
 
-## What I learned
-- **A refused attack still counts as a success in the log.** Windows 11 refused to list the accounts, but event 5145 still says success, because opening the pipe worked. Logging failures only would miss it.
-- **The pipe is visible, the question is not.** The event shows that `samr` or `lsarpc` was opened, but not which function was called.
-- **Guessing in a loop stands out.** 100 guesses, each with its own connection, took about 4 seconds and left 100 logins (4624) and 100 pipe accesses (5145). Windows refused every guess, but the log shows only successes. In a small sample of normal use, the highest count in 5 minutes was 7.
-- **Many guesses can look like one.** Looking up 12 account numbers in one connection created a single event.
-- **The two pipes are not equally suspicious.** In a small test, normal browsing of a shared folder opened `lsarpc` 9 times and `samr` never.
-- **An anonymous login leaves a different trace.** It was refused before any pipe was opened, so there was no event 5145, only a login event (4624).
+**Why "success", although Windows refused?** Every attempt has three steps:
+
+| Step | Result | In the log |
+|---|---|---|
+| Log in with a valid account | Success | 4624 |
+| Open the pipe | Success | 5145 |
+| Ask about an account | Refused for `samr` | Not in these events |
+
+A rule that looks for failures would miss this attack.
+
+## Detection logic
+Two rules work together:
+
+| Rule | Fires when | Level |
+|---|---|---|
+| [Account enumeration](T1087.001-smb-account-enum.yml) | Someone opens `samr` or `lsarpc` through `IPC$` | Low |
+| [RID cycling](T1087.001-rid-cycling.yml) | The first rule matches 20 times or more from one source IP in 5 minutes | Medium |
+
+**Why 20?** 100 guesses took about 4 seconds and left 100 events. In a small sample of normal use, the highest count in 5 minutes was 7. The threshold sits between the two. Other networks may need a different number.
+
+## Tests
+| Rule | Activity | Match |
+|---|---|---|
+| Account enumeration | `samr` opened by the attacker | Yes |
+| | `lsarpc` opened by the attacker | Yes |
+| | Normal user browsing a shared folder | Yes (false positive) |
+| | Attacker listing shares (`srvsvc`) | No |
+| RID cycling | 20 guesses | Yes |
+| | 19 guesses | No |
+| | Normal user browsing a shared folder | No |
+
+The events are stored in [`tests/`](tests/), and the pipeline checks the rules against them on every change.
+
+**Why do the guesses look almost the same?** They are real recorded events, and only the time differs. Windows does not log which number was guessed. The repetition is the attack: one event is harmless, 20 in a short time are not. The pair of 19 and 20 checks the exact threshold.
+
+## False positives
+- Users browsing a shared folder (`lsarpc`). In a small test this happened 9 times, `samr` never.
+- Administrators or servers looking up accounts on another computer
+- Inventory, security or vulnerability scanning tools
+
+The first one comes from my tests. The others are likely cases that I have not tested.
+
+Before excluding anything, confirm with the system owner that the activity is expected. Keep exceptions narrow: a specific source on a specific computer.
+
+## Limits
+- **Many guesses in one connection:** looking up 12 numbers at once created a single event. The RID cycling rule misses this.
+- **Slow guessing:** fewer than 20 connections in 5 minutes stay below the threshold.
+- **Fixed time blocks:** the 5 minutes do not slide. Guesses split across two blocks can stay below the threshold in both.
+- **Anonymous attempts:** Windows 11 refused them before a pipe was opened, so there was only a login event (4624) and no event 5145.
+- **No details:** the event shows the pipe, but not which function was called or whether names were returned.
+- Tested in a lab only. Needs a baseline before production use.
+
+## Why these levels
+Opening one of these pipes is normal and happens during everyday work, so the first rule is only a signal to combine with others. Opening them 20 times within minutes did not happen in my sample of normal use, so the second rule is worth a look by an analyst. It is not high, because scanners and management tools could do the same.
