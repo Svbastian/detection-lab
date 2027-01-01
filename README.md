@@ -45,6 +45,15 @@ A rule can be written correctly and still never find anything. So the pipeline s
 
 I checked this by swapping two values in a rule on purpose. The syntax check passed, but the test failed because the attack was no longer found.
 
+## Which rules raise an alert
+
+One attack can match a low rule 100 times, and the important alert gets lost between them. So the level decides what an analyst sees:
+
+| Level | In Kibana |
+|---|---|
+| Low | Saved as a signal, hidden from the alert list (a "building block" rule) |
+| Medium and higher | Shown as an alert |
+
 ## The lab
 
 <p>
@@ -62,7 +71,7 @@ The machines run in an isolated network. The attacker and the target have no int
 |---|---|
 | [`detections/`](detections/) | Sigma rules by MITRE ATT&CK tactic, with write-up, test events and evidence |
 | [`.github/workflows/`](.github/workflows/ci.yml) | The pipeline |
-| [`scripts/`](scripts/test_rules.py) | Runs the rules against the test events |
+| [`scripts/`](scripts/) | Runs the rules against the test events, and hides low rules from the alert list |
 | [`pipelines/`](pipelines/elastic-index.yml) | Settings for the conversion to Elastic |
 | [`deploy/`](deploy/) | Fetches new rules and imports them into Kibana |
 

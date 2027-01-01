@@ -45,6 +45,10 @@ jobs:
           sigma convert -t esql -p ecs_windows -p pipelines/elastic-index.yml -o build/queries.txt detections
           sigma convert -t esql -p ecs_windows -p pipelines/elastic-index.yml -f siem_rule_ndjson -o build/rules.ndjson detections
 
+      # Low rules are only signals. Save their alerts, but do not fill the alert list with them.
+      - name: Hide low rules
+        run: python scripts/hide_low_rules.py
+
       - name: Test rules
         run: python scripts/test_rules.py
 
