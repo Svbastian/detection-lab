@@ -26,9 +26,9 @@ Every rule in this repository started with a real attack in an isolated home lab
 | Technique | Tactic | Data source | Level | Status |
 |---|---|---|---|---|
 | [T1135 Network Share Discovery](detections/discovery/T1135-network-share-discovery/) | Discovery | Windows Security, event 5145 | Low | ✅ Live in the lab |
-| [T1087.001 Local Account Discovery](detections/discovery/T1087.001-local-account-discovery/) | Discovery | Windows Security, event 5145 | Low (single access), Medium (RID cycling) | ✅ Live in the lab, low rule still too noisy |
+| [T1087.001 Local Account Discovery](detections/discovery/T1087.001-local-account-discovery/) | Discovery | Windows Security, event 5145 | Low (single access), Medium (RID cycling) | ✅ Live in the lab |
 
-Each folder explains the attack, the detection logic, known false positives and what the rule **cannot** see.
+Each folder explains the attack, the detection logic, known false positives and what the rule **cannot** see. General lessons that apply to every rule are in [What I learned](docs/learnings.md).
 
 **The result:** an alert from my first rule, about one minute after I ran the attack.
 
@@ -69,9 +69,10 @@ The machines run in an isolated network. The attacker and the target have no int
 
 | Folder | Content |
 |---|---|
-| [`detections/`](detections/) | Sigma rules by MITRE ATT&CK tactic, with write-up, test events and evidence |
+| [`detections/`](detections/) | Sigma rules by MITRE ATT&CK tactic and technique, with an overview to find them |
+| [`docs/learnings.md`](docs/learnings.md) | General lessons, and my checklist for a new rule |
 | [`.github/workflows/`](.github/workflows/ci.yml) | The pipeline |
-| [`scripts/`](scripts/) | Runs the rules against the test events, and hides low rules from the alert list |
+| [`scripts/`](scripts/) | Adds Kibana settings to the converted rules, and runs the rules against the test events |
 | [`pipelines/`](pipelines/elastic-index.yml) | Settings for the conversion to Elastic |
 | [`deploy/`](deploy/) | Fetches new rules and imports them into Kibana |
 

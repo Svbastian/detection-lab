@@ -74,7 +74,35 @@ Both rules worked, but the result was **101 alerts for one attack**:
 - **100 was also the limit.** The rule creates at most 100 alerts per run, so a longer attack would not even show its real size.
 - **A passing test does not show this.** The pipeline checks whether a rule finds the attack, not how many alerts it creates.
 
-**Next step:** the weak rule should collect signals in the background, and only the counting rule should alert. This is not solved yet.
+**The fix:** the pipeline now marks every low rule as a "building block". Kibana still saves its alerts, but hides them from the alert list. I ran the same attack again:
+
+| | Before | After |
+|---|---|---|
+| Low alerts in the list | 100 | 0 |
+| Medium alerts in the list | 1 | 2 |
+| Low alerts saved | 100 | 100 |
+
+With the hidden alerts included, Kibana shows that nothing was lost:
+
+![Kibana alert summary with hidden alerts included: 100 low alerts from the account enumeration rule, 2 medium alerts from the RID cycling rule](evidence/alerts-kibana-hidden-included.png)
+
+**Then a second problem: one attack, two medium alerts.** The rule runs every 5 minutes but looks back 6, so that late events are not missed. This attack fell into the minute that two runs share, and both counted it:
+
+```text
+Run 1:  22:10:37 ------------------- 22:16:37
+Run 2:                        22:15:37 ------------------- 22:21:37
+Attack:                          ^ 22:15:53 to 22:15:57
+```
+
+Kibana recognises a single event it has already seen, but not a count. I compared three settings by replaying the recorded attack at many different start times:
+
+| Setting | Double alerts |
+|---|---|
+| Look back 6 minutes (before) | 18 % |
+| Look back exactly 5 minutes | 98 %, because Kibana reads the previous 5 minutes again if a run starts a moment late |
+| Search by **arrival time**, look back 5 minutes and 10 seconds | 3 % |
+
+I chose the last one. Every event arrives only once, however late, so a small overlap is enough. **The price:** slow guessing that barely passes the threshold is missed a little more often (11 % instead of 8 % for 30 guesses in one minute). These numbers are calculated, the live test is still open.
 
 ## False positives
 - Users browsing a shared folder (`lsarpc`). In a small test this happened 9 times, `samr` never.
