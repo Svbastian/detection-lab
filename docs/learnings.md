@@ -80,7 +80,7 @@ flowchart LR
     M --> A["One alert for the analyst"]
 ```
 
-The pipeline hides the alerts of all low rules. In the next test, the same attack showed 2 alerts instead of 101, and the 100 signals were still saved. The price: a single weak signal is no longer seen right away. Later, a score should add these signals up.
+The pipeline hides the alerts of all low rules. The same attack now shows 1 alert instead of 101, and the 100 signals are still saved. The price: a single weak signal is no longer seen right away. Later, a score should add these signals up.
 
 More in the [T1087.001 write-up](../detections/discovery/T1087.001-local-account-discovery/README.md#what-i-learned-a-weak-rule-can-flood-the-alert-queue).
 
@@ -105,7 +105,7 @@ More in the [T1087.001 write-up](../detections/discovery/T1087.001-local-account
 
 **Why it matters:** a rule does not watch all the time. It runs on a schedule and looks back at a piece of the past. The obvious fix, removing the overlap, would have made it worse. And an attack on the edge between two windows can be split, so that neither part reaches the threshold.
 
-**What I do now:** for every counting rule, I check how often it runs, how far it looks back and how late events can arrive. In my recordings, the time of the event and the time of arrival were up to 46 seconds apart. Part of that can be a difference between the two clocks.
+**What I do now:** for every counting rule, I check how often it runs, how far it looks back and how late events can arrive. In my recordings, the time of the event and the time of arrival were up to 46 seconds apart. Part of that can be a difference between the two clocks. In a live test, I also wait for the **next** run before I count the alerts. After the first run, the broken and the fixed rule look the same.
 
 ## My checklist for a new rule
 
