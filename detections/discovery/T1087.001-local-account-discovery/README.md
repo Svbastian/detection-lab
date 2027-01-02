@@ -79,12 +79,8 @@ Both rules worked, but the result was **101 alerts for one attack**:
 | | Before | After |
 |---|---|---|
 | Low alerts in the list | 100 | 0 |
-| Medium alerts in the list | 1 | 2 |
 | Low alerts saved | 100 | 100 |
-
-With the hidden alerts included, Kibana shows that nothing was lost:
-
-![Kibana alert summary with hidden alerts included: 100 low alerts from the account enumeration rule, 2 medium alerts from the RID cycling rule](evidence/alerts-kibana-hidden-included.png)
+| Medium alerts in the list | 1 | 2 |
 
 **Then a second problem: one attack, two medium alerts.** The rule runs every 5 minutes but looks back 6, so that late events are not missed. This attack fell into the minute that two runs share, and both counted it:
 
@@ -102,7 +98,11 @@ Kibana recognises a single event it has already seen, but not a count. I compare
 | Look back exactly 5 minutes | 98 %, because Kibana reads the previous 5 minutes again if a run starts a moment late |
 | Search by **arrival time**, look back 5 minutes and 10 seconds | 3 % |
 
-I chose the last one. Every event arrives only once, however late, so a small overlap is enough. **The price:** slow guessing that barely passes the threshold is missed a little more often (11 % instead of 8 % for 30 guesses in one minute). These numbers are calculated, the live test is still open.
+I chose the last one. Every event arrives only once, however late, so a small overlap is enough. **The price:** slow guessing that barely passes the threshold is missed a little more often (11 % instead of 8 % for 30 guesses in one minute). These numbers are calculated.
+
+**Live test:** I started the attack again on purpose 45 seconds before a run, where the old setting would count it twice. After both runs there was **one alert for one attack**. With the hidden alerts included, Kibana shows that the 100 signals are still saved:
+
+![Kibana alert summary with hidden alerts included: 100 low alerts from the account enumeration rule, 1 medium alert from the RID cycling rule](evidence/alerts-kibana-hidden-included.png)
 
 ## False positives
 - Users browsing a shared folder (`lsarpc`). In a small test this happened 9 times, `samr` never.
