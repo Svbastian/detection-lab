@@ -64,4 +64,4 @@ Before excluding anything, confirm with the system owner that the activity is ex
 - Tested in a lab only. Needs a baseline before production use.
 
 ## Why the level is low
-Listing shares is not dangerous by itself. Normal users and admins do it too, and the rule cannot tell them apart from an attacker. How serious it is depends on what the shares contain and how well they are hardened. This makes it a signal to combine with other detections, not a high-priority alert on its own.
+Listing shares is not dangerous by itself. Normal users and admins do it too, and the rule cannot tell them apart from an attacker. How serious it is depends on what the shares contain and how well they are hardened. This makes it a signal to combine with other detections, not a high-priority alert on its own. Its alerts are saved, but hidden from the alert list. The screenshot above is from before that change.
